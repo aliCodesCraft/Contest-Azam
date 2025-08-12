@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Trip Catalog — Travel Smart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+        <!-- Background video positioned behind everything -->
+  <div class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="hero-banner.mp4" type="video/mp4" />
+    </video>
+    <div class="overlay"></div>
+  </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">Travel Smart</span></a>
+        <nav class="nav">
+          <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><i class="ri-menu-line"></i></button>
+          <ul class="nav-list" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="catalog.html">Trip Catalog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="reviews.html">Tour Review</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="btn ghost" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="catTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="catTitle">Explore trips</h2>
+              <p>Sort by country or activity. Compare up to 3 items.</p>
+            </div>
+          </div>
+
+          <div class="tabs" id="catTabs">
+            <div class="tab-list">
+              <button class="tab is-active" data-tab="by-type">Destination</button>
+              <button class="tab" data-tab="transport">Transportation</button>
+              <button class="tab" data-tab="stays">Accomodation</button>
+              <button class="tab" data-tab="by-country">Sort by Country</button>
+              <button class="tab" data-tab="by-activity">Sort by Activity</button>
+            </div>
+
+            <div class="tab-panels">
+              <section id="panel-by-type" class="is-active">
+                <div class="filters">
+                  <div class="filter-row">
+                    <div class="chips" id="typeChips"></div>
+                    <div class="refine">
+                      <input id="qSearch" type="search" placeholder="Search destination or tag" />
+                      <select id="qSort" aria-label="Sort trips">
+                        <option value="popularity">Sort: Popularity</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="alpha">Alphabetical</option>
+                        <option value="rating">Top Rated</option>
+                      </select>
+                      <select id="qRating" aria-label="Minimum rating">
+                        <option value="0">Rating: Any</option>
+                        <option value="4">Rating: 4.0+</option>
+                        <option value="4.5">Rating: 4.5+</option>
+                      </select>
+                      <select id="qDuration" aria-label="Duration">
+                        <option value="any">Duration: Any</option>
+                        <option value="short">Short (1-3d)</option>
+                        <option value="medium">Medium (4-7d)</option>
+                        <option value="long">Long (8d+)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid cards" id="gridType"></div>
+                <div class="compare-bar" id="compareBar"><span class="muted">Comparing:</span> <span id="compareTags"></span><button class="btn ghost sm" id="btnClearCompare">Clear</button></div>
+              </section>
+
+              <section id="panel-transport">
+                <div class="grid cards" id="gridTransport"></div>
+              </section>
+
+              <section id="panel-stays">
+                <div class="grid cards" id="gridStays"></div>
+              </section>
+
+              <section id="panel-by-country">
+                <div class="grid cards" id="gridCountry"></div>
+              </section>
+
+              <section id="panel-by-activity">
+                <div class="chips" id="activityChips"></div>
+                <div class="grid cards" id="gridActivity"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container legal">
+        <span>© <span id="year"></span> Travel Smart</span>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </footer>
+
+    <template id="tplCard">
+      <article class="card" data-id="">
+        <div class="media">
+          <img src="" alt="" />
+          <div class="pill rating"><i class="ri-star-smile-line"></i><span></span></div>
+          <button class="pill action" data-compare><i class="ri-scales-2-line"></i><span>Compare</span></button>
+        </div>
+        <div class="content">
+          <h3 class="title"></h3>
+          <p class="muted location"></p>
+          <div class="meta">
+            <div class="tags"></div>
+            <div class="price"><span class="from">From</span> <strong class="amount"></strong></div>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="data.js" defer></script>
+    <script src="shared.js" defer></script>
+    <script src="catalog.js" defer></script>
+  </body>
+  </html>
+
+

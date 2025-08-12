@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Tour Reviews — Travel Smart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+        <!-- Background video positioned behind everything -->
+  <div class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="hero-banner.mp4" type="video/mp4" />
+    </video>
+    <div class="overlay"></div>
+  </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">Travel Smart</span></a>
+        <nav class="nav">
+          <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><i class="ri-menu-line"></i></button>
+          <ul class="nav-list" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="catalog.html">Trip Catalog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="reviews.html">Tour Review</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="btn ghost" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="revTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="revTitle">Package Review</h2>
+              <p>Leave a review (not stored on server) and see live rating histogram.</p>
+            </div>
+          </div>
+          <div class="reviews">
+            <form id="reviewForm" class="form">
+              <div class="grid-2">
+                <label class="field"><span>Name</span><input id="revName" type="text" required /></label>
+                <label class="field"><span>Destination</span><select id="revDestination"></select></label>
+              </div>
+              <div class="grid-2">
+                <label class="field"><span>Rating</span>
+                  <select id="revRating" required>
+                    <option value="5">5</option>
+                    <option value="4">4</option>
+                    <option value="3">3</option>
+                    <option value="2">2</option>
+                    <option value="1">1</option>
+                  </select>
+                </label>
+                <label class="field"><span>When did you travel?</span><input id="revWhen" type="month" /></label>
+              </div>
+              <label class="field"><span>Your review</span><textarea id="revText" rows="3" required></textarea></label>
+              <button class="btn primary" type="submit">Submit review</button>
+            </form>
+
+            <div class="histogram" id="histogram"></div>
+            <div id="reviewList" class="review-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" aria-labelledby="rateTitle">
+        <div class="container">
+          <div class="section-head"><div><h2 id="rateTitle">Rate trip</h2><p>Quick star rater preview.</p></div></div>
+          <div class="subscribe"><span class="muted" id="starLabel">Rate: 3</span><input type="range" id="starRange" min="1" max="5" step="1" value="3" /><button class="btn secondary" id="starBtn">Apply</button></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="fbTitle">
+        <div class="container">
+          <div class="section-head"><div><h2 id="fbTitle">Feedback</h2><p>Share site feedback. Not stored.</p></div></div>
+          <form id="feedbackForm" class="form">
+            <div class="grid-2">
+              <label class="field"><span>Name</span><input id="fbName" type="text" required /></label>
+              <label class="field"><span>Email</span><input id="fbEmail" type="email" required /></label>
+            </div>
+            <div class="grid-2">
+              <label class="field"><span>How would you rate this site?</span>
+                <select id="fbRating" required>
+                  <option value="5">Excellent</option>
+                  <option value="4">Good</option>
+                  <option value="3">Average</option>
+                  <option value="2">Poor</option>
+                  <option value="1">Very poor</option>
+                </select>
+              </label>
+              <label class="field"><span>Topic</span><input id="fbTopic" type="text" placeholder="Search, UI, content..." /></label>
+            </div>
+            <label class="field"><span>Comments</span><textarea id="fbComments" rows="3" required></textarea></label>
+            <button class="btn primary" type="submit">Send feedback</button>
+          </form>
+          <p class="muted" id="feedbackNote"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container legal"><span>© <span id="year"></span> Travel Smart</span><a href="#">Privacy</a><a href="#">Terms</a></div></footer>
+
+    <script src="data.js" defer></script>
+    <script src="shared.js" defer></script>
+    <script src="reviews.js" defer></script>
+  </body>
+  </html>
+
+

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Contact Us — Travel Smart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+        <!-- Background video positioned behind everything -->
+  <div class="hero-video">
+    <video autoplay muted loop playsinline>
+      <source src="hero-banner.mp4" type="video/mp4" />
+    </video>
+    <div class="overlay"></div>
+  </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">✦</span><span class="brand-text">Travel Smart</span></a>
+        <nav class="nav">
+          <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu"><i class="ri-menu-line"></i></button>
+          <ul class="nav-list" id="primaryNav">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="catalog.html">Trip Catalog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="reviews.html">Tour Review</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button class="btn ghost" id="themeToggle" aria-label="Toggle theme"><i class="ri-sun-line" id="themeIcon"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" aria-labelledby="contactTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="contactTitle">Contact information</h2>
+              <p>Get in touch and locate us using GPS.</p>
+            </div>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3>Say hello</h3>
+              <p>Email: <a href="mailto:hello@travelsmart.example">hello@travelsmart.example</a></p>
+              <p>Phone: <a href="tel:+1234567890">+1 (234) 567-890</a></p>
+              <div class="subscribe" style="margin:10px 0 14px"><input id="msgEmail" type="email" placeholder="Your email" /><button class="btn primary" id="btnSubscribe">Notify me</button></div>
+              <button class="btn secondary" id="btnLocate"><i class="ri-map-pin-line"></i> Use my location</button>
+              <p class="muted" id="locText">Location not requested.</p>
+            </div>
+            <div class="map-wrap"><iframe id="mapFrame" title="Map" loading="lazy"></iframe></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container legal"><span>© <span id="year"></span> Travel Smart</span><a href="#">Privacy</a><a href="#">Terms</a></div></footer>
+
+    <script src="shared.js" defer></script>
+    <script src="contact.js" defer></script>
+  </body>
+  </html>
+
+
